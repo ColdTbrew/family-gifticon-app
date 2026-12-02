@@ -1,10 +1,9 @@
 import { redirect } from "next/navigation";
 import { GoogleLoginButton } from "@/components/google-login-button";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/auth/current-user";
 
 export default async function AuthPage() {
-  const supabase = createSupabaseServerClient();
-  const { data } = await supabase.auth.getUser();
+  const { data } = await getCurrentUser();
 
   if (data.user) {
     redirect("/");

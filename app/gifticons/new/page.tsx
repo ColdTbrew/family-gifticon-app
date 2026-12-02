@@ -2,14 +2,15 @@ import { GifticonUploadForm } from "@/components/gifticon-upload-form";
 import { PageState } from "@/components/page-state";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { fetchCurrentUserFamilies } from "@/lib/data/families";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/auth/current-user";
 
 export const dynamic = "force-dynamic";
 
 export default async function NewGifticonPage() {
-  const supabase = createSupabaseServerClient();
-  const { data: authData } = await supabase.auth.getUser();
-  const families = await fetchCurrentUserFamilies();
+  const [{ data: authData }, families] = await Promise.all([
+    getCurrentUser(),
+    fetchCurrentUserFamilies()
+  ]);
 
   if (!authData.user) {
     return (
