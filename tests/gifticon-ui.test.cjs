@@ -2,10 +2,10 @@ const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const path = require("node:path");
 const { createJiti } = require("jiti");
-const jiti = createJiti(__filename, { alias: { "@": path.resolve(__dirname, "..") } });
-const { gifticonBadge, filterGifticons, shortDate } = jiti("../lib/gifticon-presentation.ts");
-const { buildExpiryCalendar } = jiti("../lib/calendar.ts");
-const { koreanToday } = jiti("../lib/date.ts");
+const jiti = createJiti(__filename, { alias: { "@": path.resolve(__dirname, "..", "src") } });
+const { gifticonBadge, filterGifticons, shortDate } = jiti("../src/lib/gifticon-presentation.ts");
+const { buildExpiryCalendar } = jiti("../src/lib/calendar.ts");
+const { koreanToday } = jiti("../src/lib/date.ts");
 
 const today = "2026-12-28";
 const base = { id: "coffee", title: "아이스 카페 아메리카노 T", brand: "스타벅스", expiresAt: "2026-12-30", status: "available", barcode: "", imageUrl: null, usedAt: null };

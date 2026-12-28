@@ -1,28 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "family-gifticon-app",
-  "main": "worker.ts",
+  "main": "./src/worker.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "assets": {
-    "directory": ".open-next/assets",
-    "binding": "ASSETS"
-  },
-  "services": [
-    {
-      "binding": "WORKER_SELF_REFERENCE",
-      "service": "family-gifticon-app"
-    }
-  ],
-  "images": {
-    "binding": "IMAGES"
-  },
-  "kv_namespaces": [
-    {
-      "binding": "NEXT_INC_CACHE_KV",
-      "id": "a66efc2906d74be492d6078173bc1211"
-    }
-  ],
   "placement": {
     "mode": "smart"
   },
