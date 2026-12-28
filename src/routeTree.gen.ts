@@ -17,6 +17,7 @@ import { Route as DevPreviewRouteImport } from './routes/dev/preview'
 import { Route as FamilySetupRouteImport } from './routes/family/setup'
 import { Route as GifticonsNewRouteImport } from './routes/gifticons/new'
 import { Route as ApiCronExpiryNotificationsRouteImport } from './routes/api/cron/expiry-notifications'
+import { Route as ApiGifticonsParseRouteImport } from './routes/api/gifticons/parse'
 import { Route as ApiImagesGifticonIdRouteImport } from './routes/api/images/$gifticonId'
 import { Route as ApiPushSubscriptionsRouteImport } from './routes/api/push/subscriptions'
 
@@ -61,6 +62,11 @@ const ApiCronExpiryNotificationsRoute =
     path: '/api/cron/expiry-notifications',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiGifticonsParseRoute = ApiGifticonsParseRouteImport.update({
+  id: '/api/gifticons/parse',
+  path: '/api/gifticons/parse',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiImagesGifticonIdRoute = ApiImagesGifticonIdRouteImport.update({
   id: '/api/images/$gifticonId',
   path: '/api/images/$gifticonId',
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/gifticons/new': typeof GifticonsNewRoute
   '/auth/': typeof AuthIndexRoute
   '/api/cron/expiry-notifications': typeof ApiCronExpiryNotificationsRoute
+  '/api/gifticons/parse': typeof ApiGifticonsParseRoute
   '/api/images/$gifticonId': typeof ApiImagesGifticonIdRoute
   '/api/push/subscriptions': typeof ApiPushSubscriptionsRoute
 }
@@ -93,6 +100,7 @@ export interface FileRoutesByTo {
   '/gifticons/new': typeof GifticonsNewRoute
   '/auth': typeof AuthIndexRoute
   '/api/cron/expiry-notifications': typeof ApiCronExpiryNotificationsRoute
+  '/api/gifticons/parse': typeof ApiGifticonsParseRoute
   '/api/images/$gifticonId': typeof ApiImagesGifticonIdRoute
   '/api/push/subscriptions': typeof ApiPushSubscriptionsRoute
 }
@@ -106,6 +114,7 @@ export interface FileRoutesById {
   '/gifticons/new': typeof GifticonsNewRoute
   '/auth/': typeof AuthIndexRoute
   '/api/cron/expiry-notifications': typeof ApiCronExpiryNotificationsRoute
+  '/api/gifticons/parse': typeof ApiGifticonsParseRoute
   '/api/images/$gifticonId': typeof ApiImagesGifticonIdRoute
   '/api/push/subscriptions': typeof ApiPushSubscriptionsRoute
 }
@@ -120,6 +129,7 @@ export interface FileRouteTypes {
     | '/gifticons/new'
     | '/auth/'
     | '/api/cron/expiry-notifications'
+    | '/api/gifticons/parse'
     | '/api/images/$gifticonId'
     | '/api/push/subscriptions'
   fileRoutesByTo: FileRoutesByTo
@@ -132,6 +142,7 @@ export interface FileRouteTypes {
     | '/gifticons/new'
     | '/auth'
     | '/api/cron/expiry-notifications'
+    | '/api/gifticons/parse'
     | '/api/images/$gifticonId'
     | '/api/push/subscriptions'
   id:
@@ -144,6 +155,7 @@ export interface FileRouteTypes {
     | '/gifticons/new'
     | '/auth/'
     | '/api/cron/expiry-notifications'
+    | '/api/gifticons/parse'
     | '/api/images/$gifticonId'
     | '/api/push/subscriptions'
   fileRoutesById: FileRoutesById
@@ -157,6 +169,7 @@ export interface RootRouteChildren {
   GifticonsNewRoute: typeof GifticonsNewRoute
   AuthIndexRoute: typeof AuthIndexRoute
   ApiCronExpiryNotificationsRoute: typeof ApiCronExpiryNotificationsRoute
+  ApiGifticonsParseRoute: typeof ApiGifticonsParseRoute
   ApiImagesGifticonIdRoute: typeof ApiImagesGifticonIdRoute
   ApiPushSubscriptionsRoute: typeof ApiPushSubscriptionsRoute
 }
@@ -219,6 +232,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCronExpiryNotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/gifticons/parse': {
+      id: '/api/gifticons/parse'
+      path: '/api/gifticons/parse'
+      fullPath: '/api/gifticons/parse'
+      preLoaderRoute: typeof ApiGifticonsParseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/images/$gifticonId': {
       id: '/api/images/$gifticonId'
       path: '/api/images/$gifticonId'
@@ -245,6 +265,7 @@ const rootRouteChildren: RootRouteChildren = {
   GifticonsNewRoute: GifticonsNewRoute,
   AuthIndexRoute: AuthIndexRoute,
   ApiCronExpiryNotificationsRoute: ApiCronExpiryNotificationsRoute,
+  ApiGifticonsParseRoute: ApiGifticonsParseRoute,
   ApiImagesGifticonIdRoute: ApiImagesGifticonIdRoute,
   ApiPushSubscriptionsRoute: ApiPushSubscriptionsRoute,
 }

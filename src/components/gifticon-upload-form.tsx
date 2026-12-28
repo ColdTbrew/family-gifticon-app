@@ -1,6 +1,6 @@
 import { useRouter } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { UploadIcon } from "lucide-react";
+import { LoaderCircleIcon, UploadIcon } from "lucide-react";
 import { FormStatusAlert } from "@/components/form-status-alert";
 import { SubmitButton } from "@/components/submit-button";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
@@ -12,6 +12,10 @@ import { compressGifticonImage } from "@/lib/image-compression";
 import { createGifticonFn, type GifticonUploadState } from "@/server/gifticons";
 
 const initialState: GifticonUploadState = { status: "idle", message: null };
+
+type AutoFillStatus = "idle" | "reading" | "done" | "failed";
+type AutoFillField = "brand" | "title" | "expiresAt";
+const AUTO_FILL_FIELDS: AutoFillField[] = ["brand", "title", "expiresAt"];
 
 export function GifticonUploadForm({
   families,
@@ -26,6 +30,59 @@ export function GifticonUploadForm({
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [selectedFileName, setSelectedFileName] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const [autoFillStatus, setAutoFillStatus] = useState<AutoFillStatus>("idle");
+  const selectedFileRef = useRef<File | null>(null);
+  const parseAbortRef = useRef<AbortController | null>(null);
+  const autoFilledRef = useRef<Partial<Record<AutoFillField, string>>>({});
+
+  function getField(name: AutoFillField) {
+    const field = formRef.current?.elements.namedItem(name);
+    return field instanceof HTMLInputElement ? field : null;
+  }
+
+  async function readGifticonImage(file: File) {
+    parseAbortRef.current?.abort();
+    const controller = new AbortController();
+    parseAbortRef.current = controller;
+    setAutoFillStatus("reading");
+
+    try {
+      const optimized = await compressGifticonImage(file);
+      if (controller.signal.aborted) return;
+
+      const body = new FormData();
+      body.set("image", optimized, optimized.name);
+      const response = await fetch("/api/gifticons/parse", {
+        method: "POST",
+        body,
+        signal: controller.signal
+      });
+      if (controller.signal.aborted) return;
+      if (!response.ok) {
+        setAutoFillStatus("failed");
+        return;
+      }
+
+      const result = (await response.json()) as Partial<Record<AutoFillField, string | null>>;
+      if (controller.signal.aborted) return;
+
+      let recognized = false;
+      for (const name of AUTO_FILL_FIELDS) {
+        const value = result[name];
+        if (typeof value !== "string" || !value) continue;
+        recognized = true;
+        const field = getField(name);
+        if (!field) continue;
+        // Keep anything the user typed; only fill empty or previously auto-filled fields.
+        if (field.value !== "" && field.value !== autoFilledRef.current[name]) continue;
+        field.value = value;
+        autoFilledRef.current[name] = value;
+      }
+      setAutoFillStatus(recognized ? "done" : "failed");
+    } catch {
+      if (!controller.signal.aborted) setAutoFillStatus("failed");
+    }
+  }
 
   useEffect(() => {
     if (state.status !== "success") return;
@@ -35,17 +92,29 @@ export function GifticonUploadForm({
       return null;
     });
     setSelectedFileName(null);
+    selectedFileRef.current = null;
+    autoFilledRef.current = {};
+    setAutoFillStatus("idle");
   }, [state.status]);
 
   useEffect(() => () => {
     if (previewUrl) URL.revokeObjectURL(previewUrl);
   }, [previewUrl]);
 
+  useEffect(() => () => parseAbortRef.current?.abort(), []);
+
   function handleImageChange(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     setPreviewUrl(file ? URL.createObjectURL(file) : null);
     setSelectedFileName(file ? file.name : null);
+    selectedFileRef.current = file ?? null;
+    if (file) {
+      void readGifticonImage(file);
+    } else {
+      parseAbortRef.current?.abort();
+      setAutoFillStatus("idle");
+    }
   }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -108,6 +177,37 @@ export function GifticonUploadForm({
             className="sr-only"
           />
           {selectedFileName && <FieldDescription>{selectedFileName}</FieldDescription>}
+          {autoFillStatus !== "idle" && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="flex min-h-9 items-center gap-2 rounded-xl bg-muted px-3 py-2 text-sm text-muted-foreground"
+            >
+              {autoFillStatus === "reading" && (
+                <>
+                  <LoaderCircleIcon className="size-4 animate-spin" aria-hidden="true" />
+                  <span>이미지에서 기프티콘 정보 읽는 중...</span>
+                </>
+              )}
+              {autoFillStatus === "done" && (
+                <>
+                  <span className="flex-1 text-foreground">자동 입력됨 · 내용 확인 후 저장해주세요</span>
+                  <button
+                    type="button"
+                    className="shrink-0 text-xs font-medium text-foreground underline underline-offset-2"
+                    onClick={() => {
+                      if (selectedFileRef.current) void readGifticonImage(selectedFileRef.current);
+                    }}
+                  >
+                    다시 읽기
+                  </button>
+                </>
+              )}
+              {autoFillStatus === "failed" && (
+                <span>이미지에서 정보를 읽지 못했어요. 직접 입력해주세요.</span>
+              )}
+            </div>
+          )}
         </Field>
         <Field>
           <FieldLabel htmlFor="gifticon-family">가족</FieldLabel>

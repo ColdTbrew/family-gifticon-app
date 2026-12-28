@@ -26,6 +26,7 @@ export default defineConfig({
 			}),
 		],
 		env: {
+			AI: bindings.ai(),
 			VAPID_SUBJECT: bindings.text("https://github.com/ColdTbrew/family-gifticon-app"),
 		},
 	},
