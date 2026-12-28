@@ -20,17 +20,18 @@ import {
   fetchCurrentUserFamilies,
   fetchCurrentUserOwnedFamilies
 } from "@/lib/data/families";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/auth/current-user";
 import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
 export default async function FamilySetupPage() {
-  const supabase = createSupabaseServerClient();
-  const { data: authData } = await supabase.auth.getUser();
-  const families = await fetchCurrentUserFamilies();
-  const ownedFamilies = await fetchCurrentUserOwnedFamilies();
-  const activeInvites = await fetchCurrentUserActiveInvites();
+  const [{ data: authData }, families, ownedFamilies, activeInvites] = await Promise.all([
+    getCurrentUser(),
+    fetchCurrentUserFamilies(),
+    fetchCurrentUserOwnedFamilies(),
+    fetchCurrentUserActiveInvites()
+  ]);
 
   if (!authData.user) {
     return (

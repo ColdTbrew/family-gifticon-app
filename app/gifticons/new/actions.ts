@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { getCurrentUser } from "@/lib/auth/current-user";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 const GIFTICON_IMAGE_BUCKET = "gifticon-images";
@@ -25,7 +26,7 @@ export async function createGifticon(
   formData: FormData
 ): Promise<GifticonUploadState> {
   const supabase = createSupabaseServerClient();
-  const { data: authData, error: authError } = await supabase.auth.getUser();
+  const { data: authData, error: authError } = await getCurrentUser();
 
   if (authError || !authData.user) {
     return {

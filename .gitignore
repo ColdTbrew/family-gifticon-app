@@ -12,3 +12,6 @@ coverage/
 *.tsbuildinfo
 .vercel
 supabase/.temp/
+.open-next/
+.wrangler/
+.dev.vars

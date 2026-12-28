@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { useOptimistic } from "react";
+import { useFormStatus } from "react-dom";
 import { markGifticonAvailable, markGifticonUsed } from "@/app/gifticons/actions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -34,10 +36,23 @@ export function GifticonCard({ item, ddayLabel, readOnly = false }: GifticonCard
   const previewImageUrl = item.imageUrl;
   const canPreview = Boolean(previewImageUrl);
   const skipImageOptimization = previewImageUrl ? needsOriginalImage(previewImageUrl) : false;
-  const isUsed = item.status === "used";
-  const action = isUsed ? markGifticonAvailable : markGifticonUsed;
+  // Flip the card immediately; the server confirms and re-renders the lists afterwards.
+  const [optimistic, setOptimistic] = useOptimistic({
+    isUsed: item.status === "used",
+    usedAt: item.usedAt
+  });
+  const { isUsed } = optimistic;
   const actionLabel = isUsed ? "사용 완료 취소" : "사용 완료";
-  const usedLabel = isUsed && item.usedAt ? formatKoreanDateTime(item.usedAt) : null;
+  const usedLabel = isUsed && optimistic.usedAt ? formatKoreanDateTime(optimistic.usedAt) : null;
+
+  async function toggleUsed(formData: FormData) {
+    const nextIsUsed = !isUsed;
+    setOptimistic({
+      isUsed: nextIsUsed,
+      usedAt: nextIsUsed ? new Date().toISOString() : null
+    });
+    await (nextIsUsed ? markGifticonUsed : markGifticonAvailable)(formData);
+  }
   const expiryDate = toDateInputValue(parseDateOnly(item.expiresAt));
 
   return (
@@ -97,11 +112,9 @@ export function GifticonCard({ item, ddayLabel, readOnly = false }: GifticonCard
               UI 프리뷰
             </Button>
           ) : (
-            <form action={action}>
+            <form action={toggleUsed}>
               <input type="hidden" name="gifticonId" value={item.id} />
-              <Button type="submit" size="sm" variant={isUsed ? "outline" : "success"}>
-                {actionLabel}
-              </Button>
+              <ToggleButton isUsed={isUsed}>{actionLabel}</ToggleButton>
             </form>
           )}
         </CardFooter>
@@ -134,4 +147,15 @@ export function GifticonCard({ item, ddayLabel, readOnly = false }: GifticonCard
 
 function needsOriginalImage(imageUrl: string): boolean {
   return /\.(heic|heif)(?:\?|$)/i.test(imageUrl);
+}
+
+function ToggleButton({ isUsed, children }: { isUsed: boolean; children: React.ReactNode }) {
+  // Blocks double taps while the request is in flight without changing the label.
+  const { pending } = useFormStatus();
+
+  return (
+    <Button type="submit" size="sm" variant={isUsed ? "outline" : "success"} disabled={pending}>
+      {children}
+    </Button>
+  );
 }

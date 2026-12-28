@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { getCurrentUser } from "@/lib/auth/current-user";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export type FamilyOption = {
@@ -59,9 +61,10 @@ function toFamilyRecord(row: FamilyMemberRow): FamilyOption | null {
   };
 }
 
-export async function fetchCurrentUserFamilies(): Promise<FamilyOption[]> {
+// cache() lets the owned-families helper reuse the same query within one request.
+export const fetchCurrentUserFamilies = cache(async (): Promise<FamilyOption[]> => {
   const supabase = createSupabaseServerClient();
-  const { data: authData, error: authError } = await supabase.auth.getUser();
+  const { data: authData, error: authError } = await getCurrentUser();
 
   if (authError || !authData.user) {
     return [];
@@ -79,7 +82,7 @@ export async function fetchCurrentUserFamilies(): Promise<FamilyOption[]> {
   return (data as FamilyMemberRow[])
     .map(toFamilyRecord)
     .filter((family): family is FamilyOption => family !== null);
-}
+});
 
 export async function fetchCurrentUserOwnedFamilies(): Promise<FamilyOption[]> {
   const families = await fetchCurrentUserFamilies();
@@ -88,7 +91,7 @@ export async function fetchCurrentUserOwnedFamilies(): Promise<FamilyOption[]> {
 
 export async function fetchCurrentUserActiveInvites(): Promise<FamilyInviteSummary[]> {
   const supabase = createSupabaseServerClient();
-  const { data: authData, error: authError } = await supabase.auth.getUser();
+  const { data: authData, error: authError } = await getCurrentUser();
 
   if (authError || !authData.user) {
     return [];
