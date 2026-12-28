@@ -15,3 +15,11 @@ supabase/.temp/
 .open-next/
 .wrangler/
 .dev.vars
+
+# TanStack Start & Vite
+dist/
+.tanstack/
+
+.dev.vars*
+!.dev.vars.example
+.cloudflare/

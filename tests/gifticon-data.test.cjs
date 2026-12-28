@@ -6,11 +6,10 @@ const fixture = path.resolve(__dirname, "fixtures/gifticon-data.cjs");
 const jiti = createJiti(__filename, { moduleCache: false, alias: {
   "@/lib/supabase/server": fixture,
   "@/lib/auth/current-user": fixture,
-  "@/lib/data/gifticon-image-urls": fixture,
-  "@": path.resolve(__dirname, "..")
+  "@": path.resolve(__dirname, "..", "src")
 } });
 const { scenario } = require(fixture);
-const { fetchCurrentUserGifticons } = jiti("../lib/data/gifticons.ts");
+const { fetchCurrentUserGifticons } = jiti("../src/lib/data/gifticons.ts");
 
 test("unavailable or RLS-hidden profiles never hide the main gifticon list", async () => {
   for (const failure of ["hidden", "query-error", "network-error"]) {
@@ -22,7 +21,7 @@ test("unavailable or RLS-hidden profiles never hide the main gifticon list", asy
     assert.equal(result.errorMessage, null);
     assert.equal(result.gifticons.length, 1);
     assert.equal(result.gifticons[0].registrantName, null);
-    assert.equal(result.gifticons[0].imageUrl, "https://example.test/signed-image");
+    assert.match(result.gifticons[0].imageUrl, /^\/api\/images\/coupon\?v=[0-9a-f]{8}$/);
     assert.equal(result.gifticons[0].memo, "가족과 함께");
     assert.equal(result.gifticons[0].createdBy, "registrant");
     assert.equal(result.gifticons[0].createdAt, "2026-12-01T00:00:00Z");
