@@ -3,25 +3,24 @@ import { GoogleLoginButton } from "@/components/google-login-button";
 import { getCurrentUser } from "@/lib/auth/current-user";
 
 export default async function AuthPage() {
-  const { data } = await getCurrentUser();
+  let isAuthenticated = false;
 
-  if (data.user) {
-    redirect("/");
+  try {
+    const { data } = await getCurrentUser();
+    isAuthenticated = Boolean(data.user);
+  } catch {
+    isAuthenticated = false;
   }
 
-  return (
-    <section className="flex flex-col gap-6">
-      <header className="mb-5 flex flex-col gap-1.5">
-        <p className="text-sm font-semibold text-brand">OAuth</p>
-        <h1 className="text-3xl font-bold tracking-tight text-ink">Google 로그인</h1>
-        <p className="text-base text-muted-foreground">
-          가족 그룹 데이터 접근을 위해 Google OAuth 로그인이 필요합니다.
-        </p>
-      </header>
+  if (isAuthenticated) redirect("/");
 
-      <div className="max-w-md">
-        <GoogleLoginButton />
-      </div>
+  return (
+    <section className="mx-auto flex max-w-sm flex-col gap-10 py-20 sm:py-28">
+      <header className="flex flex-col gap-4">
+        <h1 className="text-[28px] font-bold tracking-[-0.8px]">우리 가족의 기프티콘,<br />패밀리 콘</h1>
+        <p className="text-sm leading-relaxed text-muted-foreground">흩어진 기프티콘을 모아두고<br />가족과 함께 사용해보세요.</p>
+      </header>
+      <GoogleLoginButton />
     </section>
   );
 }

@@ -9,4 +9,8 @@ export type Gifticon = {
   status: GifticonStatus;
   imageUrl: string | null;
   usedAt: string | null;
+  memo?: string | null;
+  createdAt?: string | null;
+  createdBy?: string | null;
+  registrantName?: string | null;
 };

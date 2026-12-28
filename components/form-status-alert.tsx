@@ -11,7 +11,7 @@ export function FormStatusAlert({ message, status }: FormStatusAlertProps) {
   }
 
   return (
-    <Alert variant={status === "error" ? "destructive" : "success"}>
+    <Alert variant={status === "error" ? "destructive" : "default"}>
       <AlertDescription role="status">{message}</AlertDescription>
     </Alert>
   );

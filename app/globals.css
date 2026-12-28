@@ -3,83 +3,64 @@
 @import "shadcn/tailwind.css";
 
 :root {
-  --background: 216 38% 97%;
-  --foreground: 214 47% 14%;
-  --card: 0 0% 100%;
-  --card-foreground: 214 47% 14%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 214 47% 14%;
-  --primary: 211 100% 41%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 222 100% 97%;
-  --secondary-foreground: 221 64% 39%;
-  --muted: 210 29% 96%;
-  --muted-foreground: 211 15% 42%;
-  --accent: 218 100% 97%;
-  --accent-foreground: 211 100% 34%;
-  --destructive: 354 65% 48%;
-  --destructive-foreground: 0 0% 100%;
-  --success: 151 59% 30%;
-  --success-foreground: 0 0% 100%;
-  --warning: 31 100% 46%;
-  --warning-foreground: 31 100% 17%;
-  --border: 212 26% 89%;
-  --input: 212 26% 89%;
-  --ring: 211 100% 41%;
-  --radius: 1rem;
+  --background: #ffffff;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --primary: #111111;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f4;
+  --secondary-foreground: #555555;
+  --muted: #f4f4f4;
+  --muted-foreground: #767676;
+  --accent: #f4f4f4;
+  --accent-foreground: #111111;
+  --destructive: #111111;
+  --destructive-foreground: #ffffff;
+  --urgency: #e5342b;
+  --subtle: #8c8c8c;
+  --inactive: #9a9a9a;
+  --border: #ededed;
+  --input: #e2e2e2;
+  --ring: #767676;
+  --radius: 0.75rem;
 }
 
 @theme inline {
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-  --color-success: hsl(var(--success));
-  --color-success-foreground: hsl(var(--success-foreground));
-  --color-warning: hsl(var(--warning));
-  --color-warning-foreground: hsl(var(--warning-foreground));
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
-
-  --color-canvas: hsl(var(--background));
-  --color-surface: hsl(var(--card));
-  --color-line: hsl(var(--border));
-  --color-ink: hsl(var(--foreground));
-  --color-brand: hsl(var(--primary));
-  --color-danger: hsl(var(--destructive));
-  --color-caution: hsl(var(--warning));
-
-  --font-sans: "Pretendard", "Noto Sans KR", sans-serif;
-  --font-heading: "Pretendard", "Noto Sans KR", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-urgency: var(--urgency);
+  --color-subtle: var(--subtle);
+  --color-inactive: var(--inactive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --shadow-panel: 0 16px 40px rgb(19 34 53 / 8%);
-}
-
-@utility bg-page-glow {
-  background-image:
-    radial-gradient(circle at 15% 20%, #e0f0ff, transparent 40%),
-    radial-gradient(circle at 90% 0%, #ffe8e4, transparent 32%);
+  --radius-xl: var(--radius);
 }
 
 @layer base {
   * {
-    box-sizing: border-box;
     @apply border-border;
   }
 
@@ -89,7 +70,7 @@
   }
 
   body {
-    @apply min-h-screen bg-background bg-page-glow bg-no-repeat font-sans text-foreground antialiased;
+    @apply min-h-screen bg-background font-sans text-foreground antialiased;
   }
 
   a {
@@ -99,5 +80,10 @@
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
   }
 }

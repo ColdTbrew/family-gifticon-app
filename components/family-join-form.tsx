@@ -24,7 +24,7 @@ export function FamilyJoinForm() {
     <form ref={formRef} action={formAction}>
       <Card>
         <CardHeader>
-          <CardTitle>가족 코드로 가입</CardTitle>
+          <CardTitle>초대 코드로 참여</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <p className="text-sm text-muted-foreground">
@@ -33,7 +33,7 @@ export function FamilyJoinForm() {
           <FormStatusAlert message={state.message} status={state.status} />
           <FieldGroup>
             <Field>
-              <FieldLabel htmlFor="family-invite-code">가족 코드</FieldLabel>
+              <FieldLabel htmlFor="family-invite-code">초대 코드</FieldLabel>
               <Input
                 id="family-invite-code"
                 name="inviteCode"
@@ -48,9 +48,8 @@ export function FamilyJoinForm() {
         </CardContent>
         <CardFooter>
           <SubmitButton
-            idleLabel="가족 코드로 가입"
-            pendingLabel="가입 중..."
-            variant="success"
+            idleLabel="초대 코드로 참여"
+            pendingLabel="참여 중..."
           />
         </CardFooter>
       </Card>

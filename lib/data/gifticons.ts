@@ -11,6 +11,9 @@ type GifticonRow = {
   expires_at: string;
   status: GifticonStatus;
   used_at: string | null;
+  memo: string | null;
+  created_at: string | null;
+  created_by: string | null;
   gifticon_images:
     | {
         storage_path: string;
@@ -53,7 +56,10 @@ function mapGifticonRow(row: GifticonRow): Gifticon {
     expiresAt: row.expires_at,
     status: row.status,
     imageUrl: null,
-    usedAt: row.used_at
+    usedAt: row.used_at,
+    memo: row.memo,
+    createdAt: row.created_at,
+    createdBy: row.created_by
   };
 }
 
@@ -88,7 +94,7 @@ export async function fetchCurrentUserGifticons(): Promise<GifticonQueryResult> 
 
     const { data, error } = await supabase
       .from("gifticons")
-      .select("id,title,brand,barcode,expires_at,status,used_at,gifticon_images(storage_path)")
+      .select("id,title,brand,barcode,expires_at,status,used_at,memo,created_at,created_by,gifticon_images(storage_path)")
       .in("status", ["available", "used"])
       .limit(1, { referencedTable: "gifticon_images" })
       .order("expires_at", { ascending: true });
@@ -102,6 +108,27 @@ export async function fetchCurrentUserGifticons(): Promise<GifticonQueryResult> 
     }
 
     const rows = (data ?? []) as GifticonRow[];
+    // profiles_select_self currently hides other family members. This optional
+    // lookup must never turn an otherwise successful gifticon query into an error.
+    const registrantNames = new Map<string, string>();
+    const registrantIds = [...new Set(rows.flatMap((row) => row.created_by ? [row.created_by] : []))];
+    if (registrantIds.length > 0) {
+      try {
+        const { data: profiles, error: profileError } = await supabase
+          .from("profiles")
+          .select("id,full_name,email")
+          .in("id", registrantIds);
+        if (!profileError) {
+          for (const profile of profiles ?? []) {
+            const name = profile.full_name?.trim() || profile.email?.split("@")[0]?.trim();
+            if (name) registrantNames.set(profile.id, name.slice(0, 20));
+          }
+        }
+      } catch {
+        // Missing/inaccessible profiles leave only the optional name blank.
+      }
+    }
+
     const storagePaths = rows.flatMap((row) => {
       const path = row.gifticon_images?.[0]?.storage_path;
       return path ? [path] : [];
@@ -121,6 +148,7 @@ export async function fetchCurrentUserGifticons(): Promise<GifticonQueryResult> 
         const firstImage = row.gifticon_images?.[0];
         return {
           ...mapped,
+          registrantName: row.created_by ? registrantNames.get(row.created_by) ?? null : null,
           imageUrl: firstImage ? signedUrlMap.get(firstImage.storage_path) ?? null : null
         };
       }),

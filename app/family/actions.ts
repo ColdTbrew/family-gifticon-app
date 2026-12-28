@@ -180,7 +180,7 @@ export async function deleteFamily(
   if (membershipError || !familyMembership || familyMembership.role !== "owner") {
     return {
       status: "error",
-      message: "가족 owner만 삭제할 수 있습니다."
+      message: "가족 대표만 삭제할 수 있어요."
     };
   }
 
@@ -269,7 +269,7 @@ export async function addAllowedFamilyEmail(
   if (authError || !authData.user) {
     return {
       status: "error",
-      message: "로그인 후 사용 가능한 유저를 추가할 수 있습니다."
+      message: "로그인 후 이메일로 가족을 초대할 수 있어요."
     };
   }
 
@@ -283,7 +283,7 @@ export async function addAllowedFamilyEmail(
   if (membershipError || !membership || membership.role !== "owner") {
     return {
       status: "error",
-      message: "가족 owner만 사용 가능한 유저를 추가할 수 있습니다."
+      message: "가족 대표만 이메일로 가족을 초대할 수 있어요."
     };
   }
 
@@ -318,7 +318,7 @@ export async function addAllowedFamilyEmail(
     if (insertAllowlistError || !insertedAllowlist) {
       return {
         status: "error",
-        message: `사용 가능한 유저 추가에 실패했습니다: ${insertAllowlistError?.message ?? "알 수 없는 오류"}`
+        message: `이메일 초대에 실패했어요: ${insertAllowlistError?.message ?? "알 수 없는 오류"}`
       };
     }
 

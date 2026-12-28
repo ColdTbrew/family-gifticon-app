@@ -24,7 +24,7 @@ type PageStateProps = {
 export function PageState({ title, description, action, variant = "default" }: PageStateProps) {
   if (variant === "error") {
     return (
-      <Alert variant="destructive" className="max-w-xl shadow-panel">
+      <Alert variant="destructive" className="max-w-xl">
         <AlertTitle>{title}</AlertTitle>
         <AlertDescription>{description}</AlertDescription>
       </Alert>

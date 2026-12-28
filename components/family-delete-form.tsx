@@ -42,7 +42,7 @@ export function FamilyDeleteForm({ ownedFamilies }: FamilyDeleteFormProps) {
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <p className="text-sm text-muted-foreground">
-            owner만 삭제할 수 있습니다. 가족, 기프티콘, 초대 코드, 이미지 연결 정보가 함께 사라집니다.
+            가족 대표만 삭제할 수 있어요. 가족의 기프티콘과 초대 코드가 함께 삭제되며 되돌릴 수 없어요.
           </p>
           <FormStatusAlert message={state.message} status={state.status} />
           <FieldGroup>
@@ -70,7 +70,7 @@ export function FamilyDeleteForm({ ownedFamilies }: FamilyDeleteFormProps) {
                 placeholder='정말 삭제하려면 "삭제"를 입력하세요'
                 required
               />
-              <FieldDescription>삭제 후에는 새 가족을 다시 만들 수 있습니다.</FieldDescription>
+              <FieldDescription>확인을 위해 “삭제”를 입력해주세요.</FieldDescription>
             </Field>
           </FieldGroup>
         </CardContent>

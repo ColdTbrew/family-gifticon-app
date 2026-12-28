@@ -27,7 +27,7 @@ export function FamilyAllowlistForm({ ownedFamilies }: FamilyAllowlistFormProps)
     <form action={formAction}>
       <Card>
         <CardHeader>
-          <CardTitle>사용 가능한 유저 추가</CardTitle>
+          <CardTitle>이메일로 가족 초대</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <p className="text-sm text-muted-foreground">
@@ -46,7 +46,7 @@ export function FamilyAllowlistForm({ ownedFamilies }: FamilyAllowlistFormProps)
               >
                 {ownedFamilies.map((family) => (
                   <NativeSelectOption key={family.id} value={family.id}>
-                    {family.name} ({family.role})
+                    {family.name}
                   </NativeSelectOption>
                 ))}
               </NativeSelect>
@@ -57,14 +57,14 @@ export function FamilyAllowlistForm({ ownedFamilies }: FamilyAllowlistFormProps)
                 id="allowlist-email"
                 name="email"
                 type="email"
-                placeholder="예: happytostar@gmail.com"
+                placeholder="예: family@gmail.com"
                 required
               />
             </Field>
           </FieldGroup>
         </CardContent>
         <CardFooter>
-          <SubmitButton idleLabel="사용 가능한 유저 추가" pendingLabel="추가 중..." />
+          <SubmitButton idleLabel="이메일로 가족 초대" pendingLabel="추가 중..." />
         </CardFooter>
       </Card>
     </form>

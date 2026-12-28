@@ -2,14 +2,14 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "가족 기프티콘",
-    short_name: "기프티콘",
+    name: "패밀리 콘",
+    short_name: "패밀리 콘",
     description: "가족이 함께 관리하는 기프티콘 앱",
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#f6f8fc",
-    theme_color: "#132235",
+    background_color: "#FFFFFF",
+    theme_color: "#FFFFFF",
     lang: "ko-KR",
     icons: [
       {
