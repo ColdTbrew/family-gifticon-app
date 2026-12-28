@@ -39,3 +39,10 @@ export function daysUntil(expiresAt: string, now: Date): number {
   const oneDayMs = 24 * 60 * 60 * 1000;
   return Math.floor((target.getTime() - base.getTime()) / oneDayMs);
 }
+
+// Share the same calendar day between the Worker and the browser (including SSR).
+export function koreanToday(now = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
+  }).format(now);
+}

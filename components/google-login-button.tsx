@@ -4,7 +4,6 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { useState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 
 export function GoogleLoginButton() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -28,17 +27,15 @@ export function GoogleLoginButton() {
   }
 
   return (
-    <Card>
-      <CardContent className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3">
         <Button type="button" size="lg" className="w-full" onClick={handleLogin}>
-          Google 계정으로 로그인
+          Google로 계속하기
         </Button>
         {errorMessage ? (
           <Alert variant="destructive">
             <AlertDescription>{errorMessage}</AlertDescription>
           </Alert>
         ) : null}
-      </CardContent>
-    </Card>
+    </div>
   );
 }

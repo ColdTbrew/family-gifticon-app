@@ -32,7 +32,7 @@ export function FamilyInviteForm({ ownedFamilies }: FamilyInviteFormProps) {
         <CardContent>
           <Empty>
             <EmptyHeader>
-              <EmptyTitle>초대 코드는 owner만 만들 수 있습니다.</EmptyTitle>
+              <EmptyTitle>가족 대표가 초대 코드를 만들 수 있어요.</EmptyTitle>
               <EmptyDescription>
                 가족을 직접 만든 계정으로 로그인하면 초대 코드를 발급할 수 있습니다.
               </EmptyDescription>
@@ -47,11 +47,11 @@ export function FamilyInviteForm({ ownedFamilies }: FamilyInviteFormProps) {
     <form ref={formRef} action={formAction}>
       <Card>
         <CardHeader>
-          <CardTitle>가족 코드 만들기</CardTitle>
+          <CardTitle>초대 코드 만들기</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-5">
           <p className="text-sm text-muted-foreground">
-            owner 가족을 선택하면 72시간 동안 유효한 초대 코드가 생성됩니다.
+            가족에게 보낼 초대 코드를 만들어요. 코드는 72시간 동안 사용할 수 있어요.
           </p>
           <FormStatusAlert message={state.message} status={state.status} />
           <FieldGroup>
@@ -77,7 +77,7 @@ export function FamilyInviteForm({ ownedFamilies }: FamilyInviteFormProps) {
           </FieldGroup>
         </CardContent>
         <CardFooter>
-          <SubmitButton idleLabel="가족 코드 만들기" pendingLabel="생성 중..." />
+          <SubmitButton idleLabel="초대 코드 만들기" pendingLabel="생성 중..." />
         </CardFooter>
       </Card>
     </form>

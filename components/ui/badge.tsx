@@ -14,8 +14,9 @@ const badgeVariants = cva(
           "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
         destructive:
           "bg-destructive text-destructive-foreground focus-visible:ring-destructive/20 [a]:hover:bg-destructive/90",
-        success: "bg-success/10 text-success [a]:hover:bg-success/20",
-        warning: "bg-warning/20 text-warning-foreground [a]:hover:bg-warning/30",
+        urgency: "h-[22px] rounded-md bg-urgency px-[7px] py-0 font-bold text-white tabular-nums",
+        countdown: "h-[22px] rounded-md bg-primary/75 px-[7px] py-0 font-bold text-white tabular-nums",
+        used: "h-[22px] rounded-md bg-primary/60 px-[7px] py-0 font-bold text-white tabular-nums",
         outline:
           "border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground",
         ghost:

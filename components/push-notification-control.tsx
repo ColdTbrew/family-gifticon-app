@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BellRingIcon } from "lucide-react";
-import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Spinner } from "@/components/ui/spinner";
 import { Switch } from "@/components/ui/switch";
 
@@ -172,7 +170,7 @@ export function PushNotificationControl({ vapidPublicKey }: PushNotificationCont
   }
 
   if (state === "unsupported") {
-    return null;
+    return <p className="text-sm text-muted-foreground">이 브라우저에서는 알림을 지원하지 않아요.</p>;
   }
 
   const isEnabled = state === "enabled" || state === "disabling";
@@ -188,10 +186,8 @@ export function PushNotificationControl({ vapidPublicKey }: PushNotificationCont
   }
 
   return (
-    <Alert variant="info" className="shadow-panel">
-      <BellRingIcon aria-hidden="true" />
-      <AlertTitle>만료 알림</AlertTitle>
-      <AlertDescription>
+    <div className="flex flex-col gap-4 py-2">
+      <div className="flex flex-col gap-2 text-sm text-muted-foreground">
         <p className="font-medium text-foreground">
           {isEnabled
             ? "이 기기에서 알림을 받고 있습니다"
@@ -201,20 +197,23 @@ export function PushNotificationControl({ vapidPublicKey }: PushNotificationCont
           {state === "needs-install"
             ? "iPhone 공유 메뉴에서 홈 화면에 추가한 뒤 앱 아이콘으로 다시 열어주세요."
             : state === "unavailable"
-              ? "서버의 웹 푸시 키 설정이 필요합니다."
+              ? "지금은 알림을 설정할 수 없어요. 잠시 후 다시 시도해주세요."
               : "사용 가능한 기프티콘을 D-7, D-3, D-1에 알려드립니다."}
         </p>
         {message ? <p role="status">{message}</p> : null}
-      </AlertDescription>
-      <AlertAction className="flex items-center gap-2">
-        {isBusy ? <Spinner /> : null}
-        <Switch
-          checked={isEnabled}
-          disabled={isDisabled}
-          onCheckedChange={handleCheckedChange}
-          aria-label={isEnabled ? "만료 알림 끄기" : "만료 알림 켜기"}
-        />
-      </AlertAction>
-    </Alert>
+      </div>
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-sm font-medium">만료 알림 받기</span>
+        <div className="flex items-center gap-2">
+          {isBusy ? <Spinner /> : null}
+          <Switch
+            checked={isEnabled}
+            disabled={isDisabled}
+            onCheckedChange={handleCheckedChange}
+            aria-label={isEnabled ? "만료 알림 끄기" : "만료 알림 켜기"}
+          />
+        </div>
+      </div>
+    </div>
   );
 }

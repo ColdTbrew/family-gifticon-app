@@ -34,10 +34,10 @@ export function FamilySetupForm() {
               <Input
                 id="family-name"
                 name="familyName"
-                placeholder="예: 우리집, 김가네, 주말카페팀"
+                placeholder="예: 우리 가족"
                 required
               />
-              <FieldDescription>생성 즉시 owner 권한으로 가족 그룹에 연결됩니다.</FieldDescription>
+              <FieldDescription>가족을 만든 사람이 대표가 되어 가족을 초대할 수 있어요.</FieldDescription>
             </Field>
           </FieldGroup>
         </CardContent>
